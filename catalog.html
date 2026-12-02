@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Каталог товаров учебного интернет-магазина.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Учебный интернет-магазин">
+  <meta property="og:description" content="Учебный frontend-проект интернет-магазина.">
+  <meta property="og:image" content="https://username.github.io/kr1-html-css-shop/images/preview.jpg">
+
+  <title>Каталог товаров — Учебный интернет-магазин</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/catalog.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">ShopProject</a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html#feedback">Обратная связь</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <span class="breadcrumbs__current">Каталог</span>
+    </nav>
+
+    <section class="section">
+      <h1>Каталог товаров</h1>
+      <p>Ищите, фильтруйте и сортируйте товары. Корзина сохраняется в браузере.</p>
+    </section>
+
+    <section class="catalog-layout">
+    <aside class="catalog-filters" aria-label="Фильтры каталога">
+        <h2>Фильтры</h2>
+
+        <form class="filters-form" id="filters-form">
+        <label class="catalog-field" for="search">
+          Поиск
+          <input id="search" name="search" type="search" placeholder="Название или категория">
+        </label>
+        <fieldset>
+            <legend>Категория</legend>
+
+            <label>
+            <input type="radio" name="category" value="all" checked>
+            Все товары
+            </label>
+
+            <label>
+            <input type="radio" name="category" value="office">
+            Для учёбы
+            </label>
+
+            <label>
+            <input type="radio" name="category" value="accessories">
+            Аксессуары
+            </label>
+        </fieldset>
+
+        <fieldset>
+            <legend>Цена</legend>
+
+            <label for="price-from">От</label>
+            <input id="price-from" name="price-from" type="number" min="0" placeholder="0">
+
+            <label for="price-to">До</label>
+            <input id="price-to" name="price-to" type="number" min="0" placeholder="5000">
+        </fieldset>
+
+        <button class="button button--primary" type="submit">Применить</button>
+        <button class="button button--secondary" type="reset">Сбросить</button>
+        </form>
+    </aside>
+
+    <section class="catalog-products">
+        <div class="catalog-toolbar">
+          <h2>Список товаров</h2>
+          <label class="catalog-field" for="sort">Сортировка
+            <select id="sort" name="sort">
+              <option value="default">По умолчанию</option>
+              <option value="price-asc">Сначала дешевле</option>
+              <option value="price-desc">Сначала дороже</option>
+              <option value="rating-desc">По рейтингу</option>
+            </select>
+          </label>
+          <button class="cart-button" id="cart-toggle" type="button" aria-expanded="false" aria-controls="cart">
+            Корзина: <span id="cart-count">0</span>
+          </button>
+        </div>
+        <p id="results-count" class="results-count" aria-live="polite"></p>
+        <div class="products-grid" id="products" aria-live="polite"></div>
+        <p id="empty-results" class="empty-results" hidden>По вашему запросу товары не найдены.</p>
+    </section>
+    </section>
+
+    <aside class="cart" id="cart" hidden aria-label="Корзина">
+      <div class="cart__heading"><h2>Корзина</h2><button class="button button--secondary" id="cart-close" type="button">Закрыть</button></div>
+      <ul class="cart__items" id="cart-items"></ul>
+      <p class="cart__total">Итого: <strong id="cart-total">0 ₽</strong></p>
+      <button class="button button--primary" id="cart-clear" type="button">Очистить корзину</button>
+    </aside>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Учебный проект. Все права защищены.</p>
+    <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+  </footer>
+</body>
+</html>
